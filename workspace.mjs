@@ -25,6 +25,6 @@ if(process.argv.includes("--self-test")){
   if(report.checks.length!==3) throw new Error("workspace self-test failed");
   console.log("NEXUS_MONOREPO_SELF_TEST=PASS",JSON.stringify(report));
 } else {
-  const root=process.argv.find(x=>!x.startsWith("-"))??process.cwd();
+  const root=process.argv.slice(2).find(x=>!x.startsWith("-"))??process.cwd();
   inspectWorkspace(root).then(x=>{console.log(JSON.stringify(x,null,2));if(!x.valid)process.exitCode=1;}).catch(e=>{console.error(e.message);process.exitCode=2;});
 }
